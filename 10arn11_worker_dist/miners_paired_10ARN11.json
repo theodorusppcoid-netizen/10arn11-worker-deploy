@@ -52,6 +52,21 @@
         "sha256": "6b7262b4086c0c503cc768c62155cb084d6b40ec53c0cf88a93e2d35dc94abbe",
         "stored_locally_only": true
       }
+    },
+    {
+      "name": "10ARN11-MINER-04-SANDBOX",
+      "role": "sandbox_miner",
+      "address_tag": "August 10 and December 11",
+      "address_digest": "10ARN11_MINER_SANDBOX_04_PLACEHOLDER",
+      "openssl_auth": "passphrase",
+      "cipher": "AES-256-CBC",
+      "sha256_checksum_integrity": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256_public": "0000000000000000000000000000000000000000000000000000000000000000",
+      "private_key_ref": {
+        "format": "OpenSSL AES-256-CBC",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "stored_locally_only": true
+      }
     }
   ]
 }
