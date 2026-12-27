@@ -1,0 +1,39 @@
+{
+  "project": "10ARN11",
+  "pool": "Community",
+  "supply_cap_reference": "100,000,000 JT",
+  "schedule_marker": "1011.010.1011",
+  "cycle_window": "Aug 10 / Dec 11",
+  "real_value_tx_in_sandbox": false,
+  "core_chain_isolated": "~/10ARN11/data/chain_8111.json",
+  "governance_signoff": ["Owner", "Director", "CEO"],
+  "credits": {
+    "creator": "Theodorus Piters Parera",
+    "co_credited_partner": "Princess Joy Aranas"
+  },
+  "community_quota_rules": {
+    "max_contributors_per_country": 5,
+    "reserved_reference_slots": 1,
+    "reserved_reference_recipient": "Adam Back (historical PoW reference only)"
+  },
+  "submissions": [
+    {
+      "submission_id": "COMM-2026-0810-001",
+      "contributor": "node_eu_01",
+      "country": "DE",
+      "region": "EU",
+      "category": "testnet_verification",
+      "proof_hash": "sha256:9f84c12000000000000000000000000000000000000000000000000000000000",
+      "status": "approved",
+      "amount_jt": "120,000 JT"
+    }
+  ],
+  "reserved_reference_entries": [
+    {
+      "slot_id": "REF-ADAM-BACK-001",
+      "recipient": "Adam Back",
+      "role": "historical_pow_reference",
+      "status": "reference_only_no_auto_payout"
+    }
+  ]
+}
