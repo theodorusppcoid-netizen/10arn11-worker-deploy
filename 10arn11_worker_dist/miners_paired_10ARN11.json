@@ -1,0 +1,57 @@
+{
+  "project": "10ARN11",
+  "creators": [
+    "Theodorus Piters Parera",
+    "Princess Joy Aranas"
+  ],
+  "relationship_note": "Princess Joy Aranas - Pacar Theodorus Piters Parera",
+  "contacts": {
+    "theodorus": "pareratheodoruss12@gmail.com",
+    "princess_joy": "aranasfrincess1@gmail.com"
+  },
+  "release_date": "2026-12-11",
+  "hash_algorithm": "Double SHA-256",
+  "smart_contract": false,
+  "technology": "EVM calldata",
+  "security_research": "Post-Quantum Cryptography",
+  "mining": "ATTA",
+  "network": "Sandbox",
+  "supply_label": "1011.010.101",
+  "halving_tags": [
+    "August 10",
+    "December 11"
+  ],
+  "public_tunnel_ref": "https://9ed158d23eeb27.app.lhr.life/",
+  "created_at": "2026-12-27",
+  "paired_miners": [
+    {
+      "name": "Theodorus Piters Parera",
+      "role": "co_creator_miner",
+      "address_tag": "August 10 and December 11",
+      "address_digest": "10ARN11_MINER_C5A3338C790A52D393360C91F94889A9",
+      "openssl_auth": "passphrase",
+      "cipher": "AES-256-CBC",
+      "sha256_checksum_integrity": "6954cdaf0a80cec001cf6c219df82f27823cbcfd0b6534b10e432a44512c8554",
+      "sha256_public": "45fcadcf2bb2559d4d5b40afb98a811f1924b1244f233dfb4e688437db6e7db7",
+      "private_key_ref": {
+        "format": "OpenSSL AES-256-CBC",
+        "sha256": "6954cdaf0a80cec001cf6c219df82f27823cbcfd0b6534b10e432a44512c8554",
+        "stored_locally_only": true
+      }
+    },
+    {
+      "name": "Princess Joy Aranas",
+      "role": "co_creator_miner",
+      "address_tag": "August 10 and December 11",
+      "address_digest": "10ARN11_MINER_42844766E1ED612EF8FE1490AC35A398",
+      "openssl_auth": "passphrase",
+      "cipher": "AES-256-CBC",
+      "sha256_public": "4521f820b5f453d697cc48c33d7c570cb051580c588a857a147f55b13f6c7845",
+      "private_key_ref": {
+        "format": "OpenSSL AES-256-CBC",
+        "sha256": "6b7262b4086c0c503cc768c62155cb084d6b40ec53c0cf88a93e2d35dc94abbe",
+        "stored_locally_only": true
+      }
+    }
+  ]
+}
