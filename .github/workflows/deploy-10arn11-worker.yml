@@ -1,0 +1,30 @@
+name: Deploy 10ARN11 Worker Assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - utama
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Worker with Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: 10arn11_worker_dist
+          command: deploy
+
+      - name: Smoke test miners_paired_10ARN11.json
+        run: |
+          URL="https://10arn11.theodorus-pp-co-id.workers.dev/miners_paired_10ARN11.json"
+          BODY=$(curl -sS -w "\n%{http_code}" --max-time 20 "$URL")
+          CODE=$(echo "$BODY" | tail -n1)
+          echo "HTTP_CODE=$CODE"
+          test "$CODE" -eq 200
