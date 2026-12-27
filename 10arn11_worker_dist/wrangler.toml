@@ -1,0 +1,7 @@
+name = "10arn11"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
