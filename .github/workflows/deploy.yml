@@ -35,28 +35,68 @@ jobs:
           find 10arn11_worker_dist -maxdepth 2 \
             \( -name "wrangler.toml" -o -name "wrangler.json" -o -name "wrangler.jsonc" \)
 
-      - name: Check Cloudflare secrets
+      - name: Check and normalize Cloudflare credentials
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN_PRIMARY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN_FALLBACK: ${{ secrets.CF_10ARN11_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || {
-            echo "ERROR: CLOUDFLARE_API_TOKEN missing"
-            exit 1
-          }
+          TOKEN="${CF_TOKEN_PRIMARY}"
+          TOKEN_SOURCE="CLOUDFLARE_API_TOKEN"
 
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || {
+          if [ -z "$TOKEN" ] && [ -n "$CF_TOKEN_FALLBACK" ]; then
+            TOKEN="${CF_TOKEN_FALLBACK}"
+            TOKEN_SOURCE="CF_10ARN11_API_TOKEN"
+          fi
+
+          if [ -z "$TOKEN" ]; then
+            echo "ERROR: CLOUDFLARE_API_TOKEN missing (and no fallback)"
+            exit 1
+          fi
+
+          if [ -z "$CF_ACCOUNT_ID" ]; then
             echo "ERROR: CLOUDFLARE_ACCOUNT_ID missing"
             exit 1
-          }
+          fi
 
-          echo "Cloudflare secrets are present."
+          CLEAN_ACCOUNT_ID=$(printf '%s' "$CF_ACCOUNT_ID" | tr -d '[:space:]')
+          if [ "$CLEAN_ACCOUNT_ID" != "$CF_ACCOUNT_ID" ]; then
+            echo "WARNING: CLOUDFLARE_ACCOUNT_ID had whitespace/newline; trimmed for check"
+          fi
+
+          if ! printf '%s' "$CLEAN_ACCOUNT_ID" | grep -Eq '^[0-9a-fA-F]{32}$'; then
+            echo "ERROR: CLOUDFLARE_ACCOUNT_ID format invalid (expected 32 hex chars, len=${#CLEAN_ACCOUNT_ID})"
+            exit 1
+          fi
+
+          echo "Using token from: $TOKEN_SOURCE (len=${#TOKEN})"
+          echo "Account ID format valid (len=${#CLEAN_ACCOUNT_ID})"
+
+          # Cek status token ke Cloudflare API (tanpa mencetak nilai rahasia)
+          VERIFY_STATUS=$(curl -sS -o /tmp/cf_verify.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${TOKEN}" \
+            "https://api.cloudflare.com/client/v4/user/tokens/verify" || true)
+          echo "Cloudflare token verify HTTP status: $VERIFY_STATUS"
+
+          # Cek akses akun target
+          ACCT_STATUS=$(curl -sS -o /tmp/cf_acct.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLEAN_ACCOUNT_ID}" || true)
+          echo "Cloudflare account check HTTP status: $ACCT_STATUS"
+
+          if [ "$ACCT_STATUS" != "200" ]; then
+            echo "ERROR: Token cannot access account $CLEAN_ACCOUNT_ID (HTTP $ACCT_STATUS)"
+            cat /tmp/cf_acct.json || true
+            exit 1
+          fi
+
+          {
+            echo "CLOUDFLARE_API_TOKEN=$TOKEN"
+            echo "CLOUDFLARE_ACCOUNT_ID=$CLEAN_ACCOUNT_ID"
+          } >> "$GITHUB_ENV"
 
       - name: Deploy Worker with Wrangler
         working-directory: 10arn11_worker_dist
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@latest deploy
 
       - name: Verify paired miner manifest endpoint
