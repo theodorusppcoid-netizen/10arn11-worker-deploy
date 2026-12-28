@@ -1,0 +1,26 @@
+name: Deploy 10ARN11 Worker Fresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: 10arn11_worker_dist
+      - name: Verify paired miner manifest endpoint
+        run: |
+          for i in 1 2 3 4 5; do
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" "https://10arn11.theodorus-pp-co-id.workers.dev/miners_paired_10ARN11.json")
+            echo "Attempt $i: HTTP_CODE=$CODE"
+            if [ "$CODE" -eq 200 ]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
