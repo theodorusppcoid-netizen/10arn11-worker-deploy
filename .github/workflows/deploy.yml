@@ -3,17 +3,30 @@ name: Deploy 10ARN11 Worker
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Worker structure
+        run: |
+          test -f 10arn11_worker_dist/index.js
+          test -f 10arn11_worker_dist/wrangler.toml
+          test -d 10arn11_worker_dist/public
 
       - name: Validate miner manifest
         run: |
           test -f 10arn11_worker_dist/public/miners_paired_10ARN11.json
+
           node -e '
             const d = require("./10arn11_worker_dist/public/miners_paired_10ARN11.json");
             if (!Array.isArray(d.paired_miners)) process.exit(1);
@@ -21,17 +34,56 @@ jobs:
             console.log("MINERS=" + d.paired_miners.length);
           '
 
-      - name: Deploy Cloudflare Worker
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: 10arn11_worker_dist
-          command: deploy
+      - name: Verify Cloudflare credentials
+        env:
+          CF_TOKEN_PRIMARY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN_FALLBACK: ${{ secrets.CF_10ARN11_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+
+          TOKEN="$CF_TOKEN_PRIMARY"
+
+          if [ -z "$TOKEN" ]; then
+            TOKEN="$CF_TOKEN_FALLBACK"
+          fi
+
+          if [ -z "$TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "ERROR: Cloudflare credentials missing"
+            exit 1
+          fi
+
+          ACCOUNT=$(printf '%s' "$CF_ACCOUNT_ID" | tr -d '[:space:]')
+
+          if ! printf '%s' "$ACCOUNT" | grep -Eq '^[0-9a-fA-F]{32}$'; then
+            echo "ERROR: Invalid Cloudflare Account ID"
+            exit 1
+          fi
+
+          STATUS=$(curl -sS -o /tmp/cf_account.json -w "%{http_code}" \
+            -H "Authorization: Bearer $TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT")
+
+          echo "ACCOUNT_HTTP_STATUS=$STATUS"
+
+          if [ "$STATUS" != "200" ]; then
+            echo "ERROR: Cloudflare account access failed"
+            exit 1
+          fi
+
+          {
+            echo "CLOUDFLARE_API_TOKEN=$TOKEN"
+            echo "CLOUDFLARE_ACCOUNT_ID=$ACCOUNT"
+          } >> "$GITHUB_ENV"
+
+      - name: Deploy 10ARN11 Worker
+        working-directory: 10arn11_worker_dist
+        run: npx --yes wrangler@latest deploy
 
       - name: Verify public miner endpoint
         run: |
           URL="https://10arn11.theodorus-pp-co-id.workers.dev/miners_paired_10ARN11.json"
+
           for i in 1 2 3 4 5; do
             if curl -fsS "$URL" -o /tmp/manifest.json; then
               node -e '
@@ -42,6 +94,8 @@ jobs:
               '
               exit $?
             fi
-            sleep 3
+            sleep 5
           done
+
+          echo "ERROR: Public endpoint verification failed"
           exit 1
