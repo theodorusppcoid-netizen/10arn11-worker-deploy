@@ -1,25 +1,46 @@
-name: Deploy 10ARN11 Worker Fresh
+name: Deploy 10ARN11 Worker
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cloudflare/wrangler-action@v3
+
+      - name: Validate miner manifest
+        run: |
+          test -f 10arn11_worker_dist/public/miners_paired_10ARN11.json
+          node -e '
+            const d = require("./10arn11_worker_dist/public/miners_paired_10ARN11.json");
+            if (!Array.isArray(d.paired_miners)) process.exit(1);
+            console.log("JSON_VALID=true");
+            console.log("MINERS=" + d.paired_miners.length);
+          '
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: 10arn11_worker_dist
-      - name: Verify paired miner manifest endpoint
+          command: deploy
+
+      - name: Verify public miner endpoint
         run: |
+          URL="https://10arn11.theodorus-pp-co-id.workers.dev/miners_paired_10ARN11.json"
           for i in 1 2 3 4 5; do
-            CODE=$(curl -sS -o /dev/null -w "%{http_code}" "https://10arn11.theodorus-pp-co-id.workers.dev/miners_paired_10ARN11.json")
-            echo "Attempt $i: HTTP_CODE=$CODE"
-            if [ "$CODE" -eq 200 ]; then
-              exit 0
+            if curl -fsS "$URL" -o /tmp/manifest.json; then
+              node -e '
+                const d = require("/tmp/manifest.json");
+                if (!Array.isArray(d.paired_miners)) process.exit(1);
+                console.log("PUBLIC_JSON_VALID=true");
+                console.log("MINERS=" + d.paired_miners.length);
+              '
+              exit $?
             fi
             sleep 3
           done

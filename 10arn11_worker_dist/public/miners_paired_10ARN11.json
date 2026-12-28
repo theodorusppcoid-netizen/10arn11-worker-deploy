@@ -1,0 +1,34 @@
+{
+  "project": "10ARN11",
+  "creators": [
+    "Theodorus Piters Parera",
+    "Princess Joy Aranas"
+  ],
+  "release_date": "2026-12-11",
+  "hash_algorithm": "Double SHA-256",
+  "smart_contract": false,
+  "technology": "EVM calldata",
+  "mining": "ATTA",
+  "supply_label": "1011.010.101",
+  "halving_tags": [
+    "August 10",
+    "December 11"
+  ],
+  "paired_miners": [
+    {
+      "name": "Theodorus Piters Parera",
+      "role": "co_creator_miner",
+      "sha256_public": "45fcadcf2bb2559d4d5b40afb98a811f1924b1244f233dfb4e688437db6e7db7"
+    },
+    {
+      "name": "Princess Joy Aranas",
+      "role": "co_creator_miner",
+      "sha256_public": "4521f820b5f453d697cc48c33d7c570cb051580c588a857a147f55b13f6c7845"
+    },
+    {
+      "name": "10ARN11-MINER-04-SANDBOX",
+      "role": "sandbox_miner",
+      "sha256_public": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
