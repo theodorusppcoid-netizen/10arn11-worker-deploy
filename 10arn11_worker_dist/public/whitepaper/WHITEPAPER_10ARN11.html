@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="10ARN11 A+T++ Peer ATTA Peer Electronic Cash System Whitepaper">
+<title>10ARN11 — A+T++ Whitepaper</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080f20;
+  --panel: #0f1c30;
+  --card: #14243b;
+  --card2: #101e32;
+  --gold: #facc15;
+  --gold-soft: #e8bd55;
+  --text: #e2e8f0;
+  --muted: #a9bbd4;
+  --border: #344b6b;
+  --blue: #63b5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg) !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: Georgia, serif;
+  line-height: 1.7;
+}
+
+.page {
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+  padding: 40px;
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.center {
+  text-align: center;
+}
+
+.gold {
+  color: var(--gold) !important;
+}
+
+.blue {
+  color: var(--blue) !important;
+}
+
+.email {
+  color: var(--muted) !important;
+  font: 13px Arial, sans-serif;
+}
+
+h1 {
+  margin: 35px 0 5px;
+  color: var(--gold) !important;
+  font-size: 64px;
+  letter-spacing: 5px;
+}
+
+h2 {
+  margin: 25px 0;
+  color: var(--gold) !important;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+h3 {
+  color: var(--gold) !important;
+}
+
+p, li {
+  color: var(--text) !important;
+}
+
+a {
+  color: var(--blue) !important;
+}
+
+.line {
+  width: 75px;
+  height: 3px;
+  margin: 25px auto;
+  background: var(--gold);
+}
+
+.abstract {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+.abstract h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.status {
+  margin-top: 25px;
+  padding: 17px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  background: #172b45 !important;
+  color: var(--gold) !important;
+  font: bold 13px Arial, sans-serif;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+#supplement-pages {
+  page-break-before: always;
+}
+
+.two-box-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+  font-family: "Times New Roman", Georgia, serif;
+  color: var(--text) !important;
+}
+
+.page-box {
+  min-width: 0;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 24px;
+  background: var(--card) !important;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text) !important;
+}
+
+.page-box h2 {
+  color: var(--gold) !important;
+  font-size: 1.4rem;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.page-box h3 {
+  color: var(--gold) !important;
+  font-size: 1.1rem;
+  margin: 22px 0 10px;
+}
+
+.page-box p {
+  color: var(--text) !important;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.page-box ol {
+  padding-left: 25px;
+  margin: 8px 0 22px;
+  line-height: 1.8;
+}
+
+.allocation-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  font-size: 13px;
+  font-family: "Times New Roman", Georgia, serif;
+  background: var(--card2) !important;
+}
+
+.allocation-table th,
+.allocation-table td {
+  border: 1px solid var(--border);
+  padding: 9px 6px;
+  color: var(--text) !important;
+  text-align: center;
+  background: var(--card2) !important;
+}
+
+.allocation-table th:first-child,
+.allocation-table td:first-child {
+  text-align: left;
+}
+
+.allocation-table th,
+.allocation-table .total-row {
+  background: #203653 !important;
+  color: var(--gold) !important;
+  font-weight: bold;
+}
+
+.formula-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 15px;
+  margin: 13px 0;
+  background: #0b1729 !important;
+  color: var(--text) !important;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.formula-box strong {
+  color: var(--gold) !important;
+}
+
+.formula {
+  padding: 10px;
+  margin-top: 8px;
+  background: #172b45 !important;
+  border-left: 3px solid var(--gold);
+  color: var(--text) !important;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.formula-box p {
+  margin: 8px 0 0;
+}
+
+.technical-note {
+  font-size: 13px !important;
+  font-style: italic;
+  color: var(--muted) !important;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.page-num {
+  color: var(--gold) !important;
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.footer {
+  margin-top: 45px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted) !important;
+  font: 12px Arial, sans-serif;
+}
+
+.footer p {
+  color: var(--muted) !important;
+}
+
+/* Protection against old white and cream styles */
+.page,
+.page-box,
+.formula-box,
+.formula,
+.status,
+.allocation-table,
+.allocation-table th,
+.allocation-table td {
+  color: var(--text) !important;
+}
+
+.page,
+.page-box {
+  background: var(--panel) !important;
+}
+
+.formula-box {
+  background: #0b1729 !important;
+}
+
+.allocation-table th,
+.allocation-table .total-row {
+  background: #203653 !important;
+}
+
+@media(max-width:768px) {
+  body {
+    padding: 10px;
+  }
+
+  .page {
+    padding: 22px 15px;
+  }
+
+  .two-box-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .page-box {
+    min-height: auto;
+    padding: 22px 18px;
+  }
+
+  .allocation-table {
+    font-size: 12px;
+  }
+
+  .allocation-table th,
+  .allocation-table td {
+    padding: 7px 4px;
+  }
+}
+
+@media(max-width:600px) {
+  h1 {
+    font-size: 43px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+}
+
+@media print {
+  body {
+    background: #080f20 !important;
+    color: var(--text) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page, .page-box, .formula-box, .status {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="center">
+  <div class="gold">THE PROJECT CREATOR</div>
+  <h2>Theodorus Piters Parera</h2>
+  <div class="gold">OWNER — DIREKTUR — CEO</div>
+  <p class="email">pareratheodoruss12@gmail.com</p>
+
+  <h1>10ARN11</h1>
+  <h2 class="blue">A+T++</h2>
+
+  <div class="line"></div>
+
+  <h2>Princess Joy Aranas</h2>
+  <div class="gold">CO-FOUNDER</div>
+  <p class="email">aranasprincess1@gmail.com</p>
+
+  <div class="line"></div>
+
+  <h2>Peer ATTA Peer<br>Electronic Cash System</h2>
+</header>
+
+<section class="abstract">
+  <h3>Abstract</h3>
+
+  <p>10ARN11 is a peer-to-peer electronic cash system designed to enable secure, transparent, and decentralized transactions without relying on centralized intermediaries. Built on the principles of ATTA (Addressed Transaction Transfer Architecture) and the Double SHA-256 proof-of-work mechanism, 10ARN11 aims to provide a lightweight yet robust blockchain network for the global community.</p>
+
+  <p>The system utilizes a structured data format with ATTA, ensuring flexible transaction handling and efficient verification across independent nodes. By combining ATTA with Double SHA-256, 10ARN11 enhances security, resists tampering, and maintains the integrity of the blockchain at every block.</p>
+
+  <p>This whitepaper also outlines the current status of tokenomics, which is still IN PROGRESS, and the release readiness status, with MAINNET_HOLD and 2/4 GATE OK. Our goal is to build a fair, open, and sustainable ecosystem that empowers individuals, supports innovation, and advances the future of decentralized digital money.</p>
+
+  <div class="status">
+    TOKENOMICS: IN PROGRESS<br><br>
+    RELEASE READINESS: MAINNET_HOLD<br><br>
+    GATE STATUS: 2/4 GATE OK
+  </div>
+</section>
+
+<section id="supplement-pages" class="abstract">
+
+<h2 class="gold">10ARN11 — A+T++ Technical Documentation</h2>
+
+<h3>01. Introduction</h3>
+<p>10ARN11 is developed as an independent peer-to-peer electronic cash experiment. Its architecture follows the Peer ATTA Peer concept and is designed to support independent transaction processing and verification.</p>
+
+<h3>02. ATTA — Addressed Transaction Transfer Architecture</h3>
+<p>ATTA represents the Addressed Transaction Transfer Architecture. It organizes transaction data around addressed transfers and provides a framework for transaction identification, validation, and processing.</p>
+
+<h3>03. Peer ATTA Peer Mechanism</h3>
+<p>The Peer ATTA Peer model describes direct communication and transaction exchange between independent participants. The long-term objective is to support independent operators without relying on a single centralized intermediary.</p>
+
+<h3>04. Cryptographic Foundation</h3>
+<p>10ARN11 uses Double SHA-256 as its designated hashing mechanism.</p>
+<p>H(x) = SHA256(SHA256(x))</p>
+<p>Canonical data serialization is important because different representations of identical data must not produce inconsistent transaction identifiers.</p>
+
+<h3>05. Proof-of-Work</h3>
+<p>Proof-of-Work is intended to provide a computational verification mechanism. A candidate block must satisfy the configured difficulty condition before it can be accepted by the applicable validation rules.</p>
+<p>Hash verification alone does not establish complete network security. Independent validation, consensus rules, and operational testing are also necessary.</p>
+
+<div class="two-box-grid">
+
+  <section class="page-box">
+    <div>
+      <h2>06. Arsitektur Komputasi</h2>
+
+      <p>Proses komputasi 10ARN11 diorganisasikan ke dalam tahapan konseptual berikut:</p>
+
+      <ol>
+        <li>Akuisisi input</li>
+        <li>Validasi alamat</li>
+        <li>Normalisasi data</li>
+        <li>Serialisasi kanonik</li>
+        <li>Hashing kriptografi (Double SHA-256)</li>
+        <li>Verifikasi Bukti Kerja (Proof-of-Work)</li>
+        <li>Validasi blok</li>
+        <li>Verifikasi konsistensi rantai</li>
+      </ol>
+
+      <h3>Model Distribusi Fee</h3>
+      <p>Parameter alokasi Sandbox v2: 23.79 unit desain per jam.</p>
+
+      <table class="allocation-table">
+        <thead>
+          <tr>
+            <th>Penerima</th>
+            <th>Persentase</th>
+            <th>Unit/Jam</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Miner</td><td>55%</td><td>13.0845</td></tr>
+          <tr><td>Ecosystem</td><td>15%</td><td>3.5685</td></tr>
+          <tr><td>Developer</td><td>12%</td><td>2.8548</td></tr>
+          <tr><td>Community</td><td>10%</td><td>2.3790</td></tr>
+          <tr><td>Co-Founder A+T++</td><td>8%</td><td>1.9032</td></tr>
+          <tr class="total-row">
+            <td>Total</td><td>100%</td><td>23.7900</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="technical-note">
+        NO SUBSIDY. Alokasi di atas merupakan model pembagian fee Sandbox v2,
+        bukan jaminan pendapatan atau pembayaran aktual.
+      </p>
+    </div>
+    <div class="page-num">PAGE 06</div>
+  </section>
+
+  <section class="page-box">
+    <div>
+      <h2>07. Landasan Matematika</h2>
+
+      <p>Landasan matematika 10ARN11 A+T++ menjelaskan hashing,
+      interval blok, kapasitas target, perhitungan fee, dan
+      pembagian alokasi secara proporsional.</p>
+
+      <div class="formula-box">
+        <strong>1. Double SHA-256</strong>
+        <div class="formula">H(x) = SHA256(SHA256(x))</div>
+        <p>Fungsi hashing diterapkan dua kali secara berurutan terhadap data masukan.</p>
+      </div>
+
+      <div class="formula-box">
+        <strong>2. Target Interval Blok</strong>
+        <div class="formula">T = 60 detik</div>
+        <p>T merupakan target interval waktu antarblok.</p>
+      </div>
+
+      <div class="formula-box">
+        <strong>3. Target Blok per Jam</strong>
+        <div class="formula">
+          B<sub>hr</sub> = 3600 / T<br>
+          B<sub>hr</sub> = 3600 / 60<br>
+          <b>B<sub>hr</sub> = 60 blok/jam</b>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <strong>4. Tarif Minimum per Blok</strong>
+        <div class="formula">
+          F<sub>blk</sub> = F<sub>hr</sub> / B<sub>hr</sub><br>
+          F<sub>hr</sub> = 23.79<br>
+          F<sub>blk</sub> = 23.79 / 60<br>
+          <b>F<sub>blk</sub> = 0.3965</b>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <strong>5. Alokasi per Penerima</strong>
+        <div class="formula">
+          A<sub>hr,i</sub> = F<sub>hr</sub> × (p<sub>i</sub> / 100)
+        </div>
+        <p>
+          A<sub>hr,i</sub> = alokasi penerima per jam.<br>
+          F<sub>hr</sub> = total fee desain per jam.<br>
+          p<sub>i</sub> = persentase alokasi penerima.
+        </p>
+      </div>
+
+      <p class="technical-note">
+        Seluruh angka merupakan parameter dan perhitungan desain
+        Sandbox v2, bukan bukti nilai pasar yang terealisasi,
+        pendapatan aktual, atau jaminan interval blok.
+      </p>
+    </div>
+    <div class="page-num">PAGE 07</div>
+  </section>
+
+</div>
+
+<h3>08. Transaction Framework</h3>
+<p>Transaction processing requires structured data, address validation, deterministic serialization, and verification before acceptance. Transaction replacement and package handling must follow explicit validation and anti-abuse rules.</p>
+<p>Design parameters include RBF anti-cycling and CPFP package limits of up to 25 transactions and 101,000 vB, subject to implementation and testing.</p>
+
+<h3>09. Security Model</h3>
+<p>The security model combines deterministic data processing, cryptographic hashing, Proof-of-Work, block validation, and chain consistency checks. Security claims must remain proportional to independently verified implementation and testing evidence.</p>
+
+<h3>10. Tokenomics — NO SUBSIDY</h3>
+<p>10ARN11 follows a NO SUBSIDY design principle. The design does not rely on a conventional block subsidy as its miner reward mechanism.</p>
+<p>The Sandbox v2 fee allocation is specified as follows:</p>
+
+<table class="allocation-table">
+<thead>
+<tr>
+<th>Allocation</th>
+<th>Share</th>
+<th>Per Hour</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Miner</td><td>55%</td><td>13.0845</td></tr>
+<tr><td>Development</td><td>12%</td><td>2.8548</td></tr>
+<tr><td>Ecosystem</td><td>15%</td><td>3.5685</td></tr>
+<tr><td>Community</td><td>10%</td><td>2.3790</td></tr>
+<tr><td>Co-Founder (A+T++)</td><td>8%</td><td>1.9032</td></tr>
+<tr class="total-row">
+<td><b>Total</b></td><td><b>100%</b></td><td><b>23.7900</b></td>
+</tr>
+</tbody>
+</table>
+
+<p>These figures describe the Sandbox v2 allocation model. Actual collection, distribution, and economic sustainability require a functioning and independently verified network.</p>
+
+<h3>11. Network Development and Release Readiness</h3>
+<p>The project aims to progress from a local experimental environment toward independent public network operation. Public deployment requires operator readiness, network connectivity, security review, independent validation, and transparent operational evidence.</p>
+
+<div class="status">
+TOKENOMICS: IN PROGRESS<br><br>
+RELEASE READINESS: MAINNET_HOLD<br><br>
+GATE STATUS: 2/4 GATE OK
+</div>
+
+<h3>12. Conclusion</h3>
+<p>10ARN11 is a peer-to-peer electronic cash system built on ATTA and Double SHA-256, designed to provide a secure, transparent, and decentralized network. Through its structured tokenomics, robust security model, and flexible transaction framework, 10ARN11 aims to empower individuals and communities in the global ecosystem.</p>
+
+<p>However, the project is still in development. The current status is clearly stated as:</p>
+
+<p><b>TOKENOMICS – IN PROGRESS</b></p>
+
+</section>
+
+<footer class="footer">
+  <h3 class="gold">10ARN11 · A+T++</h3>
+  <p><i>10ARN11: A peer-to-peer electronic cash system for a more transparent and inclusive digital economy.</i></p>
+  <p>PAGE 01</p>
+</footer>
+
+</main>
+</body>
+</html>

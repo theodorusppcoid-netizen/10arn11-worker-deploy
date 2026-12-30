@@ -1,0 +1,40 @@
+{
+  "project": "10ARN11",
+  "architecture": "A+T++",
+  "record_type": "genesis_attribution_record",
+  "chain_mode": "public_showcase",
+  "monetary_value": false,
+  "custody": "none",
+  "genesis_accounts": [
+    {
+      "label": "Theodorus Piters Parera",
+      "role": "OWNER — DIREKTUR — CEO",
+      "status": "creator_display"
+    },
+    {
+      "label": "Princess Joy Aranas",
+      "role": "CO-FOUNDER",
+      "status": "co_creator_display"
+    },
+    {
+      "label": "Parera",
+      "role": "lineage_tag",
+      "status": "identity_marker"
+    },
+    {
+      "label": "Satoshi Nakamoto",
+      "role": "historical_reference",
+      "status": "bitcoin_historical_reference"
+    },
+    {
+      "label": "Pineapple",
+      "role": "symbolic_alias",
+      "status": "symbolic_identity"
+    }
+  ],
+  "chain_rules": {
+    "append_only_changelog": true,
+    "allow_external_bridge": false,
+    "require_checksum_verification": true
+  }
+}

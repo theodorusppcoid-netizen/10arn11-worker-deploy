@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="10ARN11 A+T++ — Peer ATTA Peer Electronic Cash System. Project documentation, mathematical architecture and public genesis attribution.">
+<meta name="theme-color" content="#080f20">
+<title>10ARN11 | A+T++ Peer ATTA Peer Electronic Cash System</title>
+
+<style>
+:root {
+  --bg: #080f20;
+  --panel: #111d34;
+  --panel2: #0c172b;
+  --gold: #e8bd55;
+  --gold-soft: #e3c47d;
+  --blue: #4da8ff;
+  --text: #f4f7ff;
+  --muted: #b9c9e5;
+  --line: #263b5c;
+}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #142747 0%, var(--bg) 55%);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: var(--blue); }
+
+main {
+  width: min(100% - 32px, 960px);
+  margin: auto;
+  padding: 54px 0 32px;
+}
+
+.hero {
+  text-align: center;
+  padding: 26px 12px 30px;
+}
+
+.brand {
+  color: var(--gold);
+  font-size: clamp(52px, 11vw, 88px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  line-height: 1.12;
+  text-shadow: 0 5px 30px rgba(232,189,85,.12);
+}
+
+.core {
+  margin-top: 7px;
+  color: var(--blue);
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 800;
+  letter-spacing: 7px;
+}
+
+.vision {
+  margin-top: 13px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.release {
+  margin-top: 13px;
+  color: #91a2bd;
+  font-size: 12px;
+}
+
+.rule {
+  width: 64px;
+  height: 3px;
+  margin: 24px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.person, section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16);
+}
+
+.person {
+  padding: 21px;
+  text-align: center;
+}
+
+.person strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+.person a {
+  display: inline-block;
+  margin: 5px 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  display: block;
+  margin-top: 5px;
+  color: var(--gold-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+section {
+  margin-top: 20px;
+  padding: 25px;
+}
+
+h2 {
+  margin: 0 0 13px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: .5px;
+}
+
+p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions a {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  color: #d9edff;
+  background: #10213b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.actions a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #172746;
+  transform: translateY(-2px);
+}
+
+.actions a.primary {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.genesis {
+  margin-top: 30px;
+  padding: 26px 20px;
+  background: linear-gradient(145deg, #111d34, #0d192d);
+  border: 1px solid #344a6c;
+  border-radius: 16px;
+}
+
+.genesis-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.genesis-brand {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.genesis-title {
+  margin: 8px 0;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 5vw, 29px);
+  letter-spacing: 2px;
+}
+
+.genesis-subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.gold-line {
+  width: 48px;
+  height: 3px;
+  margin: 16px auto 0;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.genesis-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.genesis-label {
+  margin-bottom: 15px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.founder {
+  padding: 13px 0;
+  border-bottom: 1px solid #34445c;
+}
+
+.founder:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.founder-name {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.founder-role {
+  margin-top: 5px;
+  color: var(--gold-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.identifier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 22px;
+}
+
+.identifier {
+  min-width: 0;
+  padding: 17px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.identifier-name {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.identifier-type {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.historical {
+  margin-top: 22px;
+}
+
+.note {
+  margin-top: 20px;
+  padding: 14px;
+  border-left: 3px solid var(--blue);
+  background: #0b172a;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.record-link {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.record-link a {
+  color: var(--blue);
+}
+
+footer {
+  margin-top: 38px;
+  padding: 23px 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: #91a2bd;
+  font-size: 12px;
+}
+
+.footer-brand {
+  margin-bottom: 5px;
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  main { width: min(100% - 22px, 960px); padding-top: 30px; }
+  .people { grid-template-columns: 1fr; }
+  section { padding: 20px 17px; }
+  .genesis { padding: 22px 13px; }
+  .identifier-grid { gap: 8px; }
+  .identifier { padding: 14px 11px; }
+  .actions a { flex: 1 1 135px; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="hero">
+  <div class="brand">10ARN11</div>
+  <div class="core">A+T++</div>
+  <div class="vision">THE CORE VISION OF 10ARN11</div>
+  <div class="subtitle">PEER ATTA PEER ELECTRONIC CASH SYSTEM</div>
+  <div class="release">Created by Theodorus Piters Parera &amp; Princess Joy Aranas<br>
+  Published: December 11, 2026</div>
+  <div class="rule"></div>
+</header>
+
+<div class="people">
+  <div class="person">
+    <strong>Theodorus Piters Parera</strong><br>
+    <a href="mailto:pareratheodoruss12@gmail.com">pareratheodoruss12@gmail.com</a>
+    <span class="role">OWNER · DIRECTOR · CEO</span>
+  </div>
+
+  <div class="person">
+    <strong>Princess Joy Aranas</strong><br>
+    <a href="mailto:aranasprincess1@gmail.com">aranasprincess1@gmail.com</a>
+    <span class="role">CO-FOUNDER</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="eyebrow">PROJECT OVERVIEW</div>
+  <h2>About 10ARN11</h2>
+  <p>
+    10ARN11 is an independently designed peer-to-peer electronic
+    cash system built around ATTA (Addressed Transaction Transfer
+    Architecture) and Double SHA-256 proof-of-work principles.
+  </p>
+  <p>
+    Its development vision is to establish an open, verifiable and
+    independently accessible peer-to-peer ecosystem.
+  </p>
+  <p>
+    10ARN11 presents its own architectural direction and is not
+    presented as a Bitcoin Core fork.
+  </p>
+</section>
+
+<section id="documentation">
+  <div class="eyebrow">TECHNICAL RESOURCES</div>
+  <h2>Project Documentation</h2>
+  <p>
+    Explore the mathematical specifications, technical architecture,
+    project documentation and available public data.
+  </p>
+
+  <div class="actions">
+    <a class="primary" href="/whitepaper/WHITEPAPER_10ARN11.html">Read Whitepaper</a>
+    <a href="/community.html">Community</a>
+    <a href="/whitepaper/WHITEPAPER_10ARN11.md">Markdown Version</a>
+    <a href="/miners-viewer.html">Data Penambang</a>
+  </div>
+</section>
+
+<section class="genesis" id="public-genesis-display">
+  <div class="genesis-head">
+    <div class="genesis-brand">10ARN11 · A+T++</div>
+    <h2 class="genesis-title">PUBLIC GENESIS</h2>
+    <div class="genesis-subtitle">
+      FOUNDERS · LINEAGE · SYMBOLIC IDENTITY · HISTORICAL REFERENCE
+    </div>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="genesis-card">
+    <div class="genesis-label">01 / PROJECT LEADERSHIP</div>
+
+    <div class="founder">
+      <div class="founder-name">Theodorus Piters Parera</div>
+      <div class="founder-role">OWNER — DIRECTOR — CEO</div>
+    </div>
+
+    <div class="founder">
+      <div class="founder-name">Princess Joy Aranas</div>
+      <div class="founder-role">CO-FOUNDER</div>
+    </div>
+  </div>
+
+  <div style="margin-top:23px">
+    <div class="genesis-label">02 / LINEAGE &amp; SYMBOLIC IDENTIFIERS</div>
+
+    <div class="identifier-grid">
+      <div class="identifier">
+        <div class="identifier-name">PARERA</div>
+        <div class="identifier-type">LINEAGE TAG</div>
+      </div>
+
+      <div class="identifier">
+        <div class="identifier-name">PINEAPPLE</div>
+        <div class="identifier-type">SYMBOLIC ALIAS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="genesis-card historical">
+    <div class="genesis-label">03 / HISTORICAL REFERENCE</div>
+    <div class="founder-name">Satoshi Nakamoto</div>
+    <div class="identifier-type">HISTORICAL REFERENCE · BITCOIN</div>
+  </div>
+
+  <div class="note">
+    These labels identify project leadership, lineage, symbolic
+    identity and historical reference. They are attribution records,
+    not monetary accounts, wallet ownership or custody claims.
+  </div>
+
+  <div class="record-link">
+    <a href="/GENESIS_ATTRIBUTION_RECORD.json">View Genesis Attribution Record</a>
+  </div>
+
+  <div class="record-link">
+    <span class="genesis-brand">10ARN11 · A+T++</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">10ARN11A+T++</div>
+  Peer ATTA Peer Electronic Cash System<br>
+  Technical development and public documentation.
+</footer>
+
+</main>
+</body>
+</html>

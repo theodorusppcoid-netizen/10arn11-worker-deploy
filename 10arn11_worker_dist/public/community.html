@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="10ARN11 A+T++ Community Technical Parameters, Fee Allocation and Supply Policy.">
+<title>10ARN11 — A+T++ Community</title>
+<style>
+:root {
+  --bg:#081321;
+  --panel:#101f33;
+  --line:#263c57;
+  --gold:#d6ad55;
+  --blue:#54b9ff;
+  --white:#edf3fa;
+  --muted:#aab8c9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+}
+main{width:min(960px,92%);margin:42px auto}
+header{text-align:center;margin-bottom:35px}
+.brand{color:var(--white);font-size:clamp(32px,7vw,48px);
+  font-weight:900;letter-spacing:5px}
+.core{color:var(--gold);font-size:29px;
+  font-weight:bold;letter-spacing:7px}
+.subtitle{color:var(--muted);letter-spacing:2px;font-size:13px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:25px;margin:22px 0;
+}
+h2{color:var(--gold);font-size:23px;margin:0 0 18px}
+h3{color:var(--blue);font-size:18px;margin:24px 0 12px}
+p{color:var(--muted)}
+pre{
+  overflow-x:auto;background:#07111e;border:1px solid var(--line);
+  border-radius:9px;padding:18px;color:#d9e9f8;
+  font-size:13px;line-height:1.65;
+}
+.spec{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.item{
+  background:#0b192a;border:1px solid var(--line);
+  padding:14px;border-radius:9px;
+}
+.item strong{display:block;color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{
+  padding:12px 10px;border-bottom:1px solid var(--line);
+  text-align:left;
+}
+th{color:var(--gold)}
+td:nth-child(2),td:nth-child(3){
+  font-variant-numeric:tabular-nums;
+}
+.total{color:var(--gold);font-weight:bold;font-size:19px}
+.equation{
+  overflow-x:auto;background:#091727;
+  border-left:3px solid var(--blue);
+  padding:15px;margin:12px 0;border-radius:7px;
+  font-family:Georgia,serif;font-size:17px;color:white;
+}
+.note{
+  border-left:3px solid var(--gold);
+  background:#0b192a;padding:14px;margin:15px 0;
+  color:var(--muted);border-radius:5px;
+}
+footer{
+  text-align:center;border-top:1px solid var(--line);
+  margin-top:35px;padding:25px;color:var(--muted);
+}
+footer strong{display:block;color:var(--gold);font-size:22px}
+a{color:var(--blue);text-decoration:none}
+@media(max-width:600px){
+  main{margin:24px auto}
+  .panel{padding:17px}
+  .spec{grid-template-columns:1fr}
+  th,td{font-size:12px;padding:9px 5px}
+  pre{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="brand">10ARN11</div>
+  <div class="core">A+T++</div>
+  <h1>COMMUNITY</h1>
+  <p class="subtitle">PEER ATTA PEER ELECTRONIC CASH SYSTEM</p>
+  <p>Independent Participation · Transparent Allocation · NO SUBSIDY</p>
+</header>
+
+<!-- FEE ALLOCATION -->
+<section class="panel">
+<h2>1. Fee Allocation</h2>
+<p>
+The allocation policy distributes collected transaction fees
+according to five designated categories.
+</p>
+
+<div class="spec">
+  <div class="item"><strong>Miner</strong>55%</div>
+  <div class="item"><strong>Ecosystem</strong>15%</div>
+  <div class="item"><strong>Developer</strong>12%</div>
+  <div class="item"><strong>Community</strong>10%</div>
+  <div class="item"><strong>Co-Founder A+T++</strong>8%</div>
+  <div class="item"><strong>Total Allocation</strong>100%</div>
+</div>
+
+<h3>Allocation Formula</h3>
+<div class="equation">
+A_hr,i = F_hr × (p_i / 100)
+<br>
+A_blk,i = F_blk × (p_i / 100)
+</div>
+<p>
+A_hr,i = allocation for category i per hour;
+A_blk,i = allocation for category i per block;
+F_hr = collected transaction fees per hour;
+F_blk = collected transaction fees per block;
+p_i = assigned percentage for category i.
+</p>
+
+<h3>Fee Calculation Reference</h3>
+<p>
+The following reference uses 60 blocks per hour,
+with collected transaction fees of 23.79 units per hour
+and 0.3965 units per block.
+</p>
+
+<div class="equation">
+F(hour) = 23.79
+<br>
+F(block) = 23.79 / 60 = 0.3965
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Share</th>
+<th>Per Hour</th>
+<th>Per Block</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Miner</td><td>55%</td><td>13.0845</td><td>0.218075</td></tr>
+<tr><td>Ecosystem</td><td>15%</td><td>3.5685</td><td>0.059475</td></tr>
+<tr><td>Developer</td><td>12%</td><td>2.8548</td><td>0.047580</td></tr>
+<tr><td>Community</td><td>10%</td><td>2.3790</td><td>0.039650</td></tr>
+<tr><td>Co-Founder A+T++</td><td>8%</td><td>1.9032</td><td>0.031720</td></tr>
+</tbody>
+<tfoot>
+<tr class="total">
+<td>TOTAL</td><td>100%</td><td>23.79</td><td>0.3965</td>
+</tr>
+</tfoot>
+</table>
+
+<h3>Allocation Verification</h3>
+<div class="equation">
+55 + 15 + 12 + 10 + 8 = 100%
+<br>
+Σ A_hr,i = F_hr = 23.79
+<br>
+Σ A_blk,i = F_blk = 0.3965
+</div>
+<p>
+The sum of all hourly allocations equals the total
+hourly transaction fees. The sum of all block
+allocations equals the total block transaction fees.
+</p>
+</section>
+
+<!-- SUPPLY POLICY -->
+<section class="panel">
+<h2>2. Supply Policy</h2>
+
+<div class="spec">
+  <div class="item">
+    <strong>Maximum Supply Label</strong>
+    1 Vigintillion
+  </div>
+  <div class="item">
+    <strong>Maximum Supply Expression</strong>
+    10<sup>63</sup>
+  </div>
+  <div class="item">
+    <strong>Genesis Tag Expression</strong>
+    1011<sup>63</sup>
+  </div>
+  <div class="item">
+    <strong>Genesis Allocation Mode</strong>
+    Fee-only or Symbolic Reference
+  </div>
+</div>
+
+<h3>Supply Preservation — NO BURN / ZERO BURN</h3>
+<p>
+The protocol specifies no transaction-fee burn.
+Collected transaction fees are allocated according
+to the defined fee distribution policy.
+No burn mechanism is specified to reduce the supply.
+</p>
+
+<h3>Mathematical Interpretation</h3>
+<div class="equation">
+1 Vigintillion = 10<sup>63</sup>
+</div>
+<div class="equation">
+Genesis Tag = 1011<sup>63</sup>
+</div>
+
+<div class="note">
+<strong>Technical distinction:</strong>
+The genesis expression 1011<sup>63</sup>
+is not numerically equal to 10<sup>63</sup>.
+The genesis tag is a separate symbolic expression.
+It must not automatically be interpreted as
+the issued supply or genesis balance.
+</div>
+
+<p>
+The fee-only or symbolic-reference allocation mode
+does not by itself establish that the maximum supply
+has been minted, issued, or distributed.
+Actual supply behavior requires an explicit
+consensus and issuance implementation.
+</p>
+</section>
+
+<!-- COMMUNITY PRINCIPLES -->
+<section class="panel">
+<h2>3. Community Principles</h2>
+
+<h3>Peer ATTA Peer</h3>
+<p>
+10ARN11 follows its own Peer ATTA Peer architecture
+and transaction-transfer design.
+</p>
+
+<h3>NO SUBSIDY</h3>
+<p>
+The configured block subsidy is zero.
+The allocation policy is based on transaction fees,
+subject to actual collection and validated distribution rules.
+</p>
+
+<h3>Independent Participation</h3>
+<p>
+Community participation aims to support independent
+operators, contributors, documentation, and ecosystem tools.
+</p>
+
+<h3>Double SHA-256 Proof of Work</h3>
+<p>
+The configured consensus identifier specifies
+Double SHA-256 Proof of Work.
+Its actual security depends on the complete
+consensus implementation and independent verification.
+</p>
+
+<h3>Transparent Fee Allocation</h3>
+<p>
+The five allocation categories provide a defined
+percentage framework whose total is 100%.
+</p>
+
+<h3>A+T++ Architecture</h3>
+<p>
+A+T++ remains a central identity of the 10ARN11
+project and its community vision.
+</p>
+</section>
+
+<footer>
+  <div class="total">COMMUNITY ALLOCATION: 100%</div>
+  <strong>10ARN11 · A+T++</strong>
+  Peer ATTA Peer Electronic Cash System
+  <p>Community Technical Documentation</p>
+  <p><a href="/">Return to Homepage</a></p>
+</footer>
+
+</main>
+</body>
+</html>

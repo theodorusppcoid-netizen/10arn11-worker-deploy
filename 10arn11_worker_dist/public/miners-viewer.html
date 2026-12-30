@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1c30">
+<title>10ARN11 | Public Miners</title>
+<style>
+:root {
+  --navy: #0f1c30;
+  --panel: #172943;
+  --gold: #facc15;
+  --text: #f1f5f9;
+  --muted: #a8b6c9;
+  --border: rgba(250,204,21,.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 28px 16px;
+  background: var(--navy);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+main { max-width: 900px; margin: auto; }
+header {
+  text-align: center;
+  padding: 24px 10px 30px;
+}
+.brand {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(25px, 5vw, 38px);
+}
+.subtitle { color: var(--muted); font-size: 14px; }
+.section-title {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 12px 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.card h2 { font-size: 19px; margin: 0 0 12px; }
+.role {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+.field-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 12px 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hash {
+  color: var(--text);
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+.notice {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.notice strong { color: var(--gold); }
+.status, footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 22px;
+}
+.error { color: #fca5a5; }
+.back {
+  display: inline-block;
+  color: var(--gold);
+  text-decoration: none;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.back:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">10ARN11 · A+T++</div>
+    <h1>Public Miners</h1>
+    <div class="subtitle">Peer ATTA Peer Electronic Cash System</div>
+  </header>
+
+  <section>
+    <div class="section-title">PUBLIC MINER REGISTRY</div>
+    <div id="miners" class="grid"></div>
+    <div id="status" class="status">Loading public miner records...</div>
+  </section>
+
+  <div class="notice">
+    <strong>Registry Notice</strong><br>
+    This page displays public miner records listed in the registry.
+    Being listed on this website does not automatically prove that a
+    miner is actively mining, independently verified, or has received
+    any payment. Sandbox records are excluded from this public list.
+  </div>
+
+  <a class="back" href="/">← Back to 10ARN11 Homepage</a>
+
+  <footer>10ARN11 · Public Registry · A+T++</footer>
+</main>
+
+<script>
+async function loadMiners() {
+  const container = document.getElementById("miners");
+  const status = document.getElementById("status");
+
+  try {
+    const response = await fetch("./miners_paired_10ARN11.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Registry HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.paired_miners)) {
+      throw new Error("Invalid paired_miners data");
+    }
+
+    // Sandbox miners are never displayed in the public miner list.
+    const publicMiners = data.paired_miners.filter(
+      miner => miner && miner.role !== "sandbox_miner"
+    );
+
+    container.replaceChildren();
+
+    if (publicMiners.length === 0) {
+      status.textContent = "No public miner records available.";
+      return;
+    }
+
+    publicMiners.forEach(miner => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const name = document.createElement("h2");
+      name.textContent = miner.name || "Unnamed Miner";
+
+      const role = document.createElement("div");
+      role.className = "role";
+      role.textContent = miner.role || "public_miner";
+
+      card.append(name, role);
+
+      const publicHash = miner.sha256_public;
+      const validHash =
+        typeof publicHash === "string" &&
+        /^[0-9a-fA-F]{64}$/.test(publicHash) &&
+        !/^0{64}$/.test(publicHash);
+
+      if (validHash) {
+        const label = document.createElement("div");
+        label.className = "field-label";
+        label.textContent = "SHA-256 Public";
+
+        const hash = document.createElement("div");
+        hash.className = "hash";
+        hash.textContent = publicHash;
+
+        card.append(label, hash);
+      } else {
+        const notice = document.createElement("div");
+        notice.className = "field-label";
+        notice.textContent = "Public hash unavailable or invalid.";
+        card.append(notice);
+      }
+
+      container.appendChild(card);
+    });
+
+    status.textContent =
+      publicMiners.length + " public miner record(s) displayed.";
+
+  } catch (error) {
+    status.className = "status error";
+    status.textContent = "Unable to load public miner registry: " + error.message;
+  }
+}
+
+loadMiners();
+</script>
+</body>
+</html>
