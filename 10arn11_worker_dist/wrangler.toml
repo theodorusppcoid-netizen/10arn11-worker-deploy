@@ -2,7 +2,18 @@ name = "10arn11"
 main = "index.js"
 compatibility_date = "2026-12-11"
 
+[vars]
+PEER_KEYS = "{}"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "P2P_RELAY"
+class_name = "P2PRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["P2PRelay"]

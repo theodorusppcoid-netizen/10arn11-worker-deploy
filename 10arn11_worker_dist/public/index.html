@@ -350,9 +350,66 @@ footer {
   .actions a { flex: 1 1 135px; text-align: center; }
 }
 </style>
+<style id="fix-mobile-layout">html,body{width:100%!important;max-width:100%!important;overflow-x:clip!important;margin:0!important;}body>*{max-width:100%!important;box-sizing:border-box!important;}.hero-logo-wrap{width:100%!important;max-width:100%!important;display:flex!important;justify-content:center!important;padding:24px 16px 12px!important;}.hero-logo-wrap img{width:min(240px,68vw)!important;max-width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:0!important;transform:none!important;}</style>
+<style id="fix-h1-mobile">
+.hero,
+.hero .brand,
+.hero .core,
+.hero .vision,
+.hero .subtitle,
+.hero .release {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .hero .brand {
+    font-size: clamp(33.6px, 10vw, 54px);
+    letter-spacing: clamp(1px, 0.8vw, 2.5px);
+    line-height: 1.15;
+  }
+
+  .hero .core {
+    font-size: clamp(23px, 7vw, 30px);
+    letter-spacing: clamp(1px, 1vw, 3px);
+  }
+
+  .hero .vision,
+  .hero .subtitle {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .hero .release {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+</style>
 </head>
 
 <body>
+<section class="hero-logo-10arn11" style="display:flex;justify-content:center;align-items:center;padding:24px 16px;">
+  <img src="./assets/logo-10arn11.png" alt="10ARN11 Digital Currency Logo" style="width:min(420px,85vw);height:auto;display:block;object-fit:contain;" />
+</section>
+
+<style>html,body{max-width:100%;overflow-x:hidden;}</style>
+
+<div class="hero-logo-wrap" style="display:flex;justify-content:center;padding:24px 16px 10px;"><img src="logo-10arn11.png?v=20270102" alt="10ARN11 Digital Currency Logo" style="width:min(250px,66vw);aspect-ratio:1/1;object-fit:contain;border-radius:0;background:#071226;padding:4px;box-shadow:0 10px 26px rgba(0,0,0,.45);" /></div>
+
 <main>
 
 <header class="hero">
