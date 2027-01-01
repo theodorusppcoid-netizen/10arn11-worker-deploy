@@ -1,0 +1,42 @@
+name: T7.11 Global External Peer Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/t711-external-audit.yml'
+      - '.github/scripts/t711_external_audit.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout 10ARN11 deployment repository
+        uses: actions/checkout@v4
+
+      - name: External Worker and source audit
+        env:
+          WORKER_URL: https://10arn11.theodorus-pp-co-id.workers.dev
+        run: |
+          python3 .github/scripts/t711_external_audit.py
+
+      - name: Generate evidence checksum
+        if: always()
+        run: |
+          cd t711-external-evidence
+          sha256sum T7_11_EXTERNAL_VERIFICATION.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Upload external evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: T7_11_EXTERNAL_VERIFICATION
+          path: t711-external-evidence/
+          if-no-files-found: warn
+          retention-days: 90
