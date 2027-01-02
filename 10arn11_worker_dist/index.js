@@ -126,7 +126,12 @@ export default {
       );
       const headers = new Headers(request.headers);
       headers.set("x-verified-peer", request.headers.get("x-10arn11-peer"));
-      return stub.fetch(new Request(request, { headers }));
+      const connectUrl = new URL(request.url);
+      connectUrl.pathname = "/connect";
+      return stub.fetch(new Request(connectUrl.toString(), {
+        method: request.method,
+        headers
+      }));
     }
 
     if (url.pathname === "/p2p/broadcast" && request.method === "POST") {
