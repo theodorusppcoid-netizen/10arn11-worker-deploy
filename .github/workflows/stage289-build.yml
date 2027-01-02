@@ -1,0 +1,57 @@
+name: 10ARN11 STAGE289 Ubuntu Build Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 10arn11-stage289-build
+  cancel-in-progress: false
+
+jobs:
+  build-check:
+    name: Syntax and Wrangler dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: 10arn11_worker_dist
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 10arn11_worker_dist/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check Worker JavaScript syntax
+        run: node --check index.js
+
+      - name: Wrangler version
+        run: npx --no-install wrangler --version
+
+      - name: Wrangler dry-run only
+        run: |
+          mkdir -p ../stage289-build-output
+          npx --no-install wrangler deploy \
+            --dry-run \
+            --outdir ../stage289-build-output
+
+      - name: Save build output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 10arn11-stage289-build-output
+          path: stage289-build-output/
+          if-no-files-found: warn
+          retention-days: 7
